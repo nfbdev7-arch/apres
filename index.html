@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRES · קופסת מתנה לסקי</title>
+<meta name="description" content="APRES: כל מה שצריך לחופשת הסקי הבאה, בקופסה אחת. שלוש רמות, צבעים לבחירה וחריטה אישית.">
+<meta property="og:title" content="APRES · קופסת מתנה לסקי">
+<meta property="og:description" content="כל מה שצריך לחופשת הסקי הבאה, בקופסה אחת.">
+<meta name="theme-color" content="#0e0e0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0e0d'/%3E%3Cpath d='M8 23 L16 9 L24 23' stroke='%23ecebe6' stroke-width='2.5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="wordmark" aria-label="APRES, לראש העמוד">APRES</a>
+  <nav aria-label="ראשי">
+    <a href="#inside">מה בקופסה</a>
+    <a href="#boxes">הקופסאות</a>
+    <a href="#build">הרכבה</a>
+    <a href="#teams">לחברות</a>
+  </nav>
+  <a href="#build" class="btn btn-line btn-sm">להזמנה</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="פתיחה">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow">APRES · קופסת מתנה לסקי</p>
+      <h1><span class="ln">כל מה שצריך</span><span class="ln">לחופשת הסקי הבאה.</span></h1>
+      <p class="lede">משקפי סקי, כפפות, באף, חולצת פוטבול ועוד, בקופסה אחת שמגיעה עד הבית לפני הטיסה.</p>
+      <div class="hero-cta">
+        <a href="#build" class="btn">להרכיב קופסה</a>
+        <a href="#inside" class="link-arrow">מה יש בפנים</a>
+      </div>
+    </div>
+    <div class="hero-visual pack-visual" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="pk-box" id="pkBox">
+        <div class="pk-back"></div>
+        <div class="pk-items" id="pkItems"></div>
+        <div class="pk-front"><span>APRES</span></div>
+        <div class="pk-lid" id="pkLid"><span>APRES</span></div>
+      </div>
+      <canvas class="puff" id="puff"></canvas>
+    </div>
+    <div class="hero-status"><span class="pack-now" id="packNow">&nbsp;</span><button class="link-arrow replay" id="packReplay" hidden>לארוז שוב</button></div>
+    <ul class="hero-facts">
+      <li><b>13</b><span>פריטים לבחירה</span></li>
+      <li><b>3</b><span>קופסאות מוכנות, מ-₪199</span></li>
+      <li><b>1</b><span>קופסה שבונים לבד</span></li>
+    </ul>
+  </section>
+
+  <!-- Scroll-driven showcase: one product at a time -->
+  <section id="inside" class="show" aria-label="מה בקופסה">
+    <div class="show-stage">
+      <div class="show-text">
+        <p class="eyebrow">מה בקופסה</p>
+        <p class="show-count"><span id="showIdx">01</span> / <span id="showTotal">09</span></p>
+        <h2 id="showName"></h2>
+        <p class="show-desc" id="showDesc"></p>
+        <div class="show-dots" id="showDots"></div>
+      </div>
+      <div class="show-visual">
+        <div class="glow"></div>
+        <div id="showImgs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boxes" class="section">
+    <div class="section-head">
+      <p class="eyebrow">הקופסאות</p>
+      <h2>מהבסיס ועד קופסה עם השם עליה</h2>
+    </div>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section id="build" class="section build">
+    <div class="section-head">
+      <p class="eyebrow">הרכבה</p>
+      <h2>בוחרים צבע לכל פריט</h2>
+      <p class="muted">התמונות הן של הפריטים עצמם, בכל צבע שקיים אצל הספק. אפשר להוסיף פריטים לכל קופסה, או לבנות אחת מאפס.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tierTabs"></div>
+    <div class="builder">
+      <div class="builder-items" id="builderItems"></div>
+      <aside class="builder-side">
+        <div class="preview" id="preview"></div>
+        <div class="summary" id="summary"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="section-head"><p class="eyebrow">איך זה עובד</p><h2>מהזמנה ועד הדלת</h2></div>
+    <ol class="steps">
+      <li><span>01</span><h3>מרכיבים</h3><p>בוחרים קופסה, צבעים ומידות. ב-Custom כותבים גם מה לחרוט ומה להדפיס.</p></li>
+      <li><span>02</span><h3>אורזים</h3><p>כל קופסה נבדקת ונארזת ביד. אם ביקשתם, מצרפים כרטיס בכתב יד.</p></li>
+      <li><span>03</span><h3>שולחים</h3><p>שליח לכל הארץ. אפשר לשלוח ישר למקבל, בלי מחיר על האריזה.</p></li>
+    </ol>
+  </section>
+
+  <section id="teams" class="section teams">
+    <div class="teams-copy">
+      <p class="eyebrow">לחברות ולקבוצות</p>
+      <h2>קופסאות ממותגות לטיול הסקי של הצוות</h2>
+      <p>מ-20 קופסאות: לוגו על הבאף ועל הפלאסק, קופסה ממותגת ומחיר לפי כמות.</p>
+      <a class="btn" id="teamsCta" href="#">לבקש הצעת מחיר</a>
+    </div>
+    <div class="teams-visual" aria-hidden="true">
+      <img src="img/w/buff-black.webp" alt=""><img src="img/w/flask-silver.webp" alt="">
+    </div>
+  </section>
+
+  <section id="faq" class="section faq">
+    <div class="section-head"><p class="eyebrow">שאלות</p><h2>לפני שמזמינים</h2></div>
+    <details><summary>כמה זמן לוקח עד שזה מגיע?</summary><p>Classic ו-Premium יוצאות מהמלאי בישראל. Custom לוקחת יותר זמן בגלל החריטה וההדפסה. את זמן המשלוח המדויק נאשר בהזמנה.</p></details>
+    <details><summary>מה אם המידה של הכפפות לא מתאימה?</summary><p>מחליפים. שולחים הודעה תוך 14 יום והכפפות חוזרות במידה אחרת.</p></details>
+    <details><summary>אפשר לשלוח ישר למי שמקבל את המתנה?</summary><p>כן. בקופסה אין מחיר, רק הכרטיס שכתבתם. החשבונית נשלחת אליכם במייל.</p></details>
+    <details><summary>זה ציוד מקצועי?</summary><p>זה ציוד טוב לשבוע על המסלול, לגולשים מתחילים ובינוניים. מי שגולש כל עונה כנראה כבר יודע בדיוק איזה משקפיים הוא רוצה.</p></details>
+    <details><summary>מה אפשר לחרוט ולהדפיס?</summary><p>עד 12 תווים על הפלאסק ועד 10 על הבאף, בעברית או באנגלית. אפשר גם להעלות תמונה או לוגו: על הבאף היא מודפסת, ועל הפלאסק נחרטת בגווני אפור. את הקובץ המקורי שולחים לנו בוואטסאפ עם ההזמנה.</p></details>
+    <details><summary>איך עובדת קופסה שבונים לבד?</summary><p>בוחרים לפחות 3 פריטים מתוך 13, כל אחד במחיר שלו, ומשלמים ₪25 על הקופסה והאריזה. מעל ₪350 המשלוח חינם.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="wordmark">APRES</span>
+  <p>קופסת מתנה לסקי · נארז בישראל</p>
+</footer>
+
+<script src="products.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

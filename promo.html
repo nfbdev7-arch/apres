@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>APRES · Promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0e0e0d; --text: #ecebe6; --mute: #8e8c85; --line: rgba(236,235,230,.14); }
+  html, body { margin: 0; background: var(--bg); }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Assistant', sans-serif; margin: 0 auto; }
+  .glow { position: absolute; left: 50%; top: 42%; width: 900px; height: 900px; margin: -450px 0 0 -450px; background: radial-gradient(closest-side, rgba(236,235,230,.12), transparent); }
+  .layer { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+  .serif { font-family: 'Frank Ruhl Libre', serif; font-weight: 300; }
+  .h1 { position: absolute; left: 0; right: 0; text-align: center; font-size: 74px; line-height: 1.1; }
+  .prod { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); will-change: transform, opacity, filter; }
+  .prod img { display: block; width: 100%; filter: drop-shadow(0 40px 50px rgba(0,0,0,.65)); }
+  .prod img.tile { border-radius: 26px; filter: none; box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+  .cap { position: absolute; left: 0; right: 0; top: 900px; text-align: center; }
+  .cap .n { font-size: 60px; }
+  .cap .i { font-family: 'Frank Ruhl Libre', serif; color: var(--mute); font-size: 26px; letter-spacing: .14em; direction: ltr; margin-top: 10px; }
+  .sweep { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); mix-blend-mode: screen; }
+  /* box */
+  .box { position: absolute; left: 70px; width: 580px; height: 400px; top: 560px; }
+  .back { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(180deg, #121211, #0b0b0a); box-shadow: inset 0 0 0 1px rgba(236,235,230,.06); }
+  .items { position: absolute; inset: 0; }
+  .it { position: absolute; left: 0; top: 0; width: 210px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
+  .it img { width: 100%; display: block; }
+  .front { position: absolute; left: -12px; right: -12px; bottom: 0; height: 60%; border-radius: 4px 4px 10px 10px; background: linear-gradient(180deg, #2b2b28, #1a1a18 70%); box-shadow: 0 40px 70px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.07); display: grid; place-items: center; }
+  .lid { position: absolute; left: -20px; right: -20px; top: -20px; height: 33%; border-radius: 8px; background: linear-gradient(180deg, #31312d, #222220); box-shadow: 0 20px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08); display: grid; place-items: center; }
+  .front span, .lid span { font-family: 'Frank Ruhl Libre', serif; letter-spacing: 18px; font-size: 34px; color: rgba(236,235,230,.85); direction: ltr; margin-left: 18px; }
+  .packcap { position: absolute; left: 0; right: 0; top: 240px; text-align: center; }
+  .packcap .now { color: var(--mute); font-size: 34px; margin-top: 18px; min-height: 44px; }
+  .tiers { position: absolute; left: 80px; right: 80px; top: 330px; }
+  .tier { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 0; border-top: 1px solid var(--line); opacity: 0; }
+  .tier:last-child { border-bottom: 1px solid var(--line); }
+  .tier b { font-family: 'Frank Ruhl Libre', serif; font-weight: 400; font-size: 50px; }
+  .tier b.en { direction: ltr; }
+  .tier small { display: block; color: var(--mute); font-size: 25px; font-weight: 300; margin-top: 6px; }
+  .tier span { font-family: 'Frank Ruhl Libre', serif; font-weight: 300; font-size: 58px; }
+  .wordmark { font-family: 'Frank Ruhl Libre', serif; font-weight: 400; font-size: 120px; letter-spacing: 40px; direction: ltr; text-align: center; margin-left: 40px; }
+  .end { position: absolute; inset: 0; display: grid; place-content: center; gap: 26px; text-align: center; }
+  .end .sub { color: var(--mute); font-size: 34px; font-weight: 300; }
+  .end .cta { margin-top: 40px; font-size: 32px; border: 1px solid rgba(236,235,230,.35); border-radius: 999px; padding: 16px 44px; justify-self: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="glow"></div>
+
+  <!-- 1. Opening -->
+  <div class="layer" id="s1">
+    <div class="prod" id="hero" style="width:600px"><img src="img/w/goggles-black.webp" alt=""></div>
+    <div class="sweep" id="sweep"></div>
+    <div class="h1 serif" style="top:860px"><div id="l1">כל מה שצריך</div><div id="l2">לחופשת הסקי הבאה.</div></div>
+  </div>
+
+  <!-- 2. Product run -->
+  <div class="layer" id="s2"><div id="run"></div>
+    <div class="cap"><div class="n serif" id="runName"></div><div class="i" id="runIdx"></div></div>
+  </div>
+
+  <!-- 3. Packing -->
+  <div class="layer" id="s3">
+    <div class="packcap"><div class="h1 serif" style="position:static">בקופסה אחת.</div><div class="now" id="packNow"></div></div>
+    <div class="box" id="box">
+      <div class="back"></div>
+      <div class="items" id="items"></div>
+      <div class="front" id="front"><span id="frontLabel">APRES</span></div>
+      <div class="lid" id="lid"><span>APRES</span></div>
+    </div>
+  </div>
+
+  <!-- 4. Boxes -->
+  <div class="layer" id="s4">
+    <div class="tiers">
+      <div class="tier"><div><b class="en">Classic</b><small>שבעה פריטים קטנים</small></div><span>₪199</span></div>
+      <div class="tier"><div><b class="en">Premium</b><small>עם כפפות ומשקפי סקי</small></div><span>₪399</span></div>
+      <div class="tier"><div><b class="en">Custom</b><small>חולצה עם השם שלו, הדפסה וחריטה</small></div><span>₪649</span></div>
+      <div class="tier"><div><b>בונים לבד</b><small>בוחרים מתוך 13 פריטים</small></div><span>מ-₪138</span></div>
+    </div>
+  </div>
+
+  <!-- 5. End card -->
+  <div class="layer" id="s5"><div class="end">
+    <div class="wordmark">APRES</div>
+    <div class="sub">קופסת מתנה לסקי</div>
+    <div class="cta">הלינק בביו</div>
+  </div></div>
+</div>
+
+<script src="products.js"></script>
+<script>
+const D = 16.5;
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eo = (t) => 1 - Math.pow(1 - t, 3);
+const lerp = (a, b, t) => a + (b - a) * t;
+const win = (t, a, b, f = 0.4) => clamp((t - a) / f) * (1 - clamp((t - (b - f)) / f));
+
+const RUN = [['jersey', 'navy', 560], ['gloves', 'black', 460], ['buff', 'wine', 520], ['shorts', 'black', 480], ['flask', 'silver', 340], ['earwarmer', 'black', 520], ['sunglasses', 'yellow', 620]];
+$('#run').innerHTML = RUN.map(([k, c, w]) => `<div class="prod" style="width:${w}px;opacity:0"><img src="${img(k, c)}" class="${ITEMS[k].tile ? 'tile' : ''}" alt=""></div>`).join('');
+const runEls = [...$('#run').children];
+
+const PACK = [['shorts', 'black'], ['jersey', 'red'], ['gloves', 'black'], ['earwarmer', 'black'], ['buff', 'black'], ['goggles', 'orange'], ['flask', 'silver'], ['socks', 'black'], ['sunglasses', 'blue']];
+const SLOTS = [[-0.24, 2, -8], [0.22, 2, 6], [0, 2, -3], [-0.3, 1, 7], [0.3, 1, -6], [0, 1, 4], [-0.22, 0, -10], [0.24, 0, 9], [0.02, 0, -2]];
+$('#items').innerHTML = PACK.map(([k, c]) => `<div class="it"><img src="${img(k, c)}" alt=""></div>`).join('');
+const itEls = [...$('#items').children];
+
+function render(t) {
+  // 1. Opening 0–3.4
+  $('#s1').style.opacity = win(t, 0, 3.4, 0.5);
+  const h = eo(clamp(t / 1.6));
+  $('#hero').style.transform = `translate(-50%, -50%) scale(${0.92 + 0.08 * h + t * 0.01})`;
+  $('#hero').style.filter = `blur(${(1 - h) * 12}px)`;
+  $('#sweep').style.transform = `translateX(${-720 + clamp((t - 0.6) / 1.6) * 1440}px)`;
+  [['#l1', 0.7], ['#l2', 1.2]].forEach(([s, a]) => {
+    const p = eo(clamp((t - a) / 0.7));
+    $(s).style.opacity = p; $(s).style.transform = `translateY(${(1 - p) * 24}px)`; $(s).style.filter = `blur(${(1 - p) * 6}px)`;
+  });
+
+  // 2. Product run 3.4–8.7
+  $('#s2').style.opacity = win(t, 3.2, 8.8, 0.3);
+  const step = 0.75, r0 = 3.4;
+  let name = '', idx = '';
+  runEls.forEach((el, i) => {
+    const a = r0 + i * step, local = t - a;
+    const pin = eo(clamp(local / 0.45)), pout = clamp((local - step + 0.12) / 0.3);
+    el.style.opacity = pin * (1 - pout);
+    el.style.transform = `translate(-50%, -50%) translateX(${(1 - pin) * -70 + pout * 70}px) scale(${0.96 + 0.04 * pin + local * 0.015})`;
+    if (local >= 0 && local < step) { name = ITEMS[RUN[i][0]].name; idx = `${String(i + 1).padStart(2, '0')} / 13`; }
+  });
+  $('#runName').textContent = name; $('#runIdx').textContent = idx;
+
+  // 3. Packing 8.7–12.6
+  $('#s3').style.opacity = win(t, 8.7, 12.7, 0.3);
+  const W = 580, H = 400, frontTop = H * 0.4, size = 210;
+  let now = '';
+  itEls.forEach((el, i) => {
+    const a = 8.9 + i * 0.27, p = clamp((t - a) / 0.45);
+    const [sx, row, rot] = SLOTS[i];
+    const x = W / 2 + sx * W - size / 2;
+    const yEnd = frontTop - size * 0.55 - row * H * 0.075, yStart = -900;
+    const e = 1 - Math.pow(1 - p, 2);
+    el.style.transform = `translate(${x}px, ${lerp(yStart, yEnd, e)}px) rotate(${lerp(rot * 3, rot, e)}deg) scale(${lerp(1.15, 1, e)})`;
+    el.style.opacity = p > 0 ? 1 : 0;
+    if (p > 0 && p < 1) now = ITEMS[PACK[i][0]].name;
+  });
+  const lid = eo(clamp((t - 11.45) / 0.45));
+  $('#lid').style.transform = `translateY(${lerp(-1300, 0, lid)}px) rotate(${lerp(-6, 0, lid)}deg)`;
+  $('#front').style.height = `${lerp(60, 74, eo(clamp((t - 11.75) / 0.2)))}%`;
+  $('#frontLabel').style.opacity = 1 - clamp((t - 11.7) / 0.15);
+  $('#box').style.transform = `scale(${1 + 0.04 * eo(clamp((t - 11.95) / 0.6))})`;
+  $('#packNow').textContent = t > 11.9 ? 'סגור, ומוכן לטיסה.' : now;
+
+  // 4. Boxes 12.7–14.9
+  $('#s4').style.opacity = win(t, 12.7, 14.9, 0.3);
+  document.querySelectorAll('.tier').forEach((el, i) => {
+    const p = eo(clamp((t - 12.85 - i * 0.2) / 0.5));
+    el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 24}px)`;
+  });
+
+  // 5. End 14.9–16.5
+  const e = eo(clamp((t - 14.9) / 0.7));
+  $('#s5').style.opacity = e; $('#s5').style.transform = `scale(${0.97 + 0.03 * e})`;
+  $('#glow').style.opacity = 0.7 + 0.3 * Math.sin(t * 0.8);
+}
+
+const params = new URLSearchParams(location.search);
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+  if (params.has('t')) { render(Number(params.get('t'))); window.__ready = true; return; }
+  const start = performance.now();
+  const loop = (now) => {
+    let t = (now - start) / 1000;
+    if (!params.has('once')) t %= D + 1;
+    render(Math.min(t, D));
+    if (params.has('once') && t > D + 0.3) { window.__done = true; return; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
